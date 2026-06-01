@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import StrEnum
+from enum import Enum
 from typing import Any
 
 import pandas as pd
 
 
-class CheckStatus(StrEnum):
+class CheckStatus(str, Enum):
     PASS = "pass"
     WARN = "warn"
     FAIL = "fail"
@@ -188,4 +188,3 @@ def default_quality_rules() -> dict[str, ValidationRule]:
             numeric_ranges={"amount": (0, None)},
         ),
     }
-
