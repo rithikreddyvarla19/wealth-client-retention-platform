@@ -1,0 +1,31 @@
+application:
+  name: wealth-client-retention-platform
+  environment: local
+
+data_sources:
+  crm: data/sample/crm_clients.csv
+  aum: data/sample/aum_accounts.csv
+  transactions: data/sample/transactions.csv
+  advisor_interactions: data/sample/advisor_interactions.csv
+  marketing_engagement: data/sample/marketing_engagement.csv
+  demographics: data/sample/client_demographics.csv
+
+feature_engineering:
+  high_value_aum_threshold: 1000000
+  recent_window_days: 90
+  digital_engagement_weight: 0.35
+  advisor_engagement_weight: 0.40
+  portfolio_diversification_weight: 0.25
+
+modeling:
+  target_column: attrition_90d
+  random_state: 42
+  test_size: 0.25
+  optimize_trials: 12
+  primary_metric: roc_auc
+
+monitoring:
+  psi_warning: 0.10
+  psi_critical: 0.25
+  max_feature_drift_rate: 0.20
+

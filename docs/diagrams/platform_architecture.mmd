@@ -1,0 +1,14 @@
+flowchart LR
+  CRM["CRM"] --> ETL["PySpark / Glue ETL"]
+  AUM["AUM"] --> ETL
+  TX["Transactions"] --> ETL
+  ADV["Advisor interactions"] --> ETL
+  MKT["Marketing"] --> ETL
+  DEMO["Demographics"] --> ETL
+  ETL --> FEAT["Retention features"]
+  FEAT --> MODEL["Model training"]
+  MODEL --> REG["MLflow"]
+  REG --> DEPLOY["SageMaker"]
+  DEPLOY --> API["FastAPI"]
+  API --> UI["Advisor dashboard"]
+
