@@ -27,7 +27,10 @@ def optimize_random_forest(
     pipeline = Pipeline(
         steps=[
             ("preprocess", build_preprocessor(X)),
-            ("model", RandomForestClassifier(class_weight="balanced", random_state=config.random_state)),
+            (
+                "model",
+                RandomForestClassifier(class_weight="balanced", random_state=config.random_state),
+            ),
         ]
     )
     search = RandomizedSearchCV(
@@ -46,4 +49,3 @@ def optimize_random_forest(
     )
     search.fit(X, y)
     return search
-

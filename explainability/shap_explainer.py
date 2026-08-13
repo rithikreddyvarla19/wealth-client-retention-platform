@@ -47,7 +47,9 @@ def global_feature_importance(
     return _top_driver_payload(feature_names, scores, limit=15)
 
 
-def _fallback_local_drivers(model: Any, client_features: pd.DataFrame) -> list[dict[str, float | str]]:
+def _fallback_local_drivers(
+    model: Any, client_features: pd.DataFrame
+) -> list[dict[str, float | str]]:
     estimator = model.named_steps["model"]
     feature_names = _feature_names(model, client_features)
     if hasattr(estimator, "feature_importances_"):

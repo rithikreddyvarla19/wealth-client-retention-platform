@@ -84,7 +84,10 @@ def train_candidate_models(
             )
         )
 
-    best = max(results, key=lambda result: (result.metrics.get("roc_auc", 0.0), result.metrics.get("f1", 0.0)))
+    best = max(
+        results,
+        key=lambda result: (result.metrics.get("roc_auc", 0.0), result.metrics.get("f1", 0.0)),
+    )
     return best
 
 
@@ -118,7 +121,9 @@ def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
     )
 
 
-def evaluate_classifier(model: Pipeline, X_test: pd.DataFrame, y_test: pd.Series) -> dict[str, float]:
+def evaluate_classifier(
+    model: Pipeline, X_test: pd.DataFrame, y_test: pd.Series
+) -> dict[str, float]:
     predictions = model.predict(X_test)
     probability = _positive_class_probability(model, X_test)
     metrics = {
@@ -145,7 +150,9 @@ def _positive_class_probability(model: Pipeline, X: pd.DataFrame) -> np.ndarray:
 
 def _candidate_estimators(random_state: int, use_optional_boosters: bool) -> dict[str, Any]:
     candidates: dict[str, Any] = {
-        "logistic_regression": LogisticRegression(max_iter=1000, class_weight="balanced", random_state=random_state),
+        "logistic_regression": LogisticRegression(
+            max_iter=1000, class_weight="balanced", random_state=random_state
+        ),
         "random_forest": RandomForestClassifier(
             n_estimators=200,
             min_samples_leaf=2,

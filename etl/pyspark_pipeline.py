@@ -24,12 +24,36 @@ def run_pyspark_etl(config: SparkETLConfig) -> str:
     source = Path(config.input_dir)
     output = Path(config.output_dir)
 
-    crm = spark.read.option("header", True).option("inferSchema", True).csv(str(source / "crm_clients.csv"))
-    aum = spark.read.option("header", True).option("inferSchema", True).csv(str(source / "aum_accounts.csv"))
-    transactions = spark.read.option("header", True).option("inferSchema", True).csv(str(source / "transactions.csv"))
-    interactions = spark.read.option("header", True).option("inferSchema", True).csv(str(source / "advisor_interactions.csv"))
-    marketing = spark.read.option("header", True).option("inferSchema", True).csv(str(source / "marketing_engagement.csv"))
-    demographics = spark.read.option("header", True).option("inferSchema", True).csv(str(source / "client_demographics.csv"))
+    crm = (
+        spark.read.option("header", True)
+        .option("inferSchema", True)
+        .csv(str(source / "crm_clients.csv"))
+    )
+    aum = (
+        spark.read.option("header", True)
+        .option("inferSchema", True)
+        .csv(str(source / "aum_accounts.csv"))
+    )
+    transactions = (
+        spark.read.option("header", True)
+        .option("inferSchema", True)
+        .csv(str(source / "transactions.csv"))
+    )
+    interactions = (
+        spark.read.option("header", True)
+        .option("inferSchema", True)
+        .csv(str(source / "advisor_interactions.csv"))
+    )
+    marketing = (
+        spark.read.option("header", True)
+        .option("inferSchema", True)
+        .csv(str(source / "marketing_engagement.csv"))
+    )
+    demographics = (
+        spark.read.option("header", True)
+        .option("inferSchema", True)
+        .csv(str(source / "client_demographics.csv"))
+    )
 
     crm.createOrReplaceTempView("crm")
     aum.createOrReplaceTempView("aum")
@@ -92,4 +116,3 @@ def run_pyspark_etl(config: SparkETLConfig) -> str:
     output_path = str(output / "retention_features")
     feature_frame.write.mode("overwrite").parquet(output_path)
     return output_path
-

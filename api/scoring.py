@@ -24,7 +24,9 @@ class RetentionScoringService:
 
     def score(self, client_id: str, features: dict[str, Any]) -> dict[str, Any]:
         risk_score = self._predict_probability(features)
-        opportunity_score = float(features.get("consolidation_opportunity_score", self._heuristic_opportunity(features)))
+        opportunity_score = float(
+            features.get("consolidation_opportunity_score", self._heuristic_opportunity(features))
+        )
         top_drivers = self._top_drivers(features)
         return {
             "client_id": client_id,
@@ -43,13 +45,17 @@ class RetentionScoringService:
         feature_columns = artifact["feature_columns"]
         frame = pd.DataFrame([{column: features.get(column) for column in feature_columns}])
         probabilities = model.predict_proba(frame)
-        return float(probabilities[:, 1][0] if probabilities.shape[1] > 1 else probabilities[:, 0][0])
+        return float(
+            probabilities[:, 1][0] if probabilities.shape[1] > 1 else probabilities[:, 0][0]
+        )
 
     def _top_drivers(self, features: dict[str, Any]) -> list[dict[str, float | str]]:
         artifact = self.artifact
         if artifact is None:
             return heuristic_drivers(features)
-        frame = pd.DataFrame([{column: features.get(column) for column in artifact["feature_columns"]}])
+        frame = pd.DataFrame(
+            [{column: features.get(column) for column in artifact["feature_columns"]}]
+        )
         return explain_client(artifact["model"], frame)
 
     @staticmethod
@@ -80,8 +86,14 @@ def heuristic_risk_score(features: dict[str, Any]) -> float:
 
 def heuristic_drivers(features: dict[str, Any]) -> list[dict[str, float | str]]:
     candidates = [
-        ("withdrawal_to_aum_ratio", float(features.get("withdrawal_to_aum_ratio", 0.0) or 0.0) * 12),
-        ("negative_aum_momentum", max(-float(features.get("aum_90d_change_pct", 0.0) or 0.0) / 0.15, 0.0)),
+        (
+            "withdrawal_to_aum_ratio",
+            float(features.get("withdrawal_to_aum_ratio", 0.0) or 0.0) * 12,
+        ),
+        (
+            "negative_aum_momentum",
+            max(-float(features.get("aum_90d_change_pct", 0.0) or 0.0) / 0.15, 0.0),
+        ),
         ("low_advisor_engagement", 1 - float(features.get("advisor_engagement_score", 0.5) or 0.5)),
         ("low_digital_engagement", 1 - float(features.get("digital_engagement_score", 0.5) or 0.5)),
         ("low_sentiment", 1 - float(features.get("avg_sentiment_score", 0.5) or 0.5)),

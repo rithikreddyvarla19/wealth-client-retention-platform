@@ -91,13 +91,10 @@ class DataQualityValidator:
     @staticmethod
     def _missing_values(df: pd.DataFrame, rule: ValidationRule) -> DataQualityCheck:
         missing_profile = {
-            column: round(float(df[column].isna().mean()), 6)
-            for column in df.columns
+            column: round(float(df[column].isna().mean()), 6) for column in df.columns
         }
         failing = {
-            column: rate
-            for column, rate in missing_profile.items()
-            if rate > rule.max_missing_rate
+            column: rate for column, rate in missing_profile.items() if rate > rule.max_missing_rate
         }
         worst_rate = max(missing_profile.values(), default=0.0)
         if not failing:
@@ -172,18 +169,39 @@ def default_quality_rules() -> dict[str, ValidationRule]:
     return {
         "crm": ValidationRule(
             dataset="crm",
-            required_columns=["client_id", "advisor_id", "client_segment", "client_since", "attrition_90d"],
+            required_columns=[
+                "client_id",
+                "advisor_id",
+                "client_segment",
+                "client_since",
+                "attrition_90d",
+            ],
             primary_key="client_id",
         ),
         "aum": ValidationRule(
             dataset="aum",
-            required_columns=["client_id", "total_aum", "external_assets_estimate", "accounts_count"],
+            required_columns=[
+                "client_id",
+                "total_aum",
+                "external_assets_estimate",
+                "accounts_count",
+            ],
             primary_key="client_id",
-            numeric_ranges={"total_aum": (0, None), "external_assets_estimate": (0, None), "accounts_count": (1, None)},
+            numeric_ranges={
+                "total_aum": (0, None),
+                "external_assets_estimate": (0, None),
+                "accounts_count": (1, None),
+            },
         ),
         "transactions": ValidationRule(
             dataset="transactions",
-            required_columns=["transaction_id", "client_id", "transaction_date", "transaction_type", "amount"],
+            required_columns=[
+                "transaction_id",
+                "client_id",
+                "transaction_date",
+                "transaction_type",
+                "amount",
+            ],
             primary_key="transaction_id",
             numeric_ranges={"amount": (0, None)},
         ),

@@ -1,6 +1,12 @@
 # Wealth Client Retention Platform
 
-Enterprise machine learning platform for predicting high-value client retention risk and surfacing asset consolidation opportunities for financial advisors.
+Reference implementation for client-retention risk scoring and asset-consolidation analysis.
+
+## Constraints and trade-offs
+
+- Sample data is synthetic and does not establish performance on real client populations.
+- Pandas paths make local development simple but load full datasets into memory; PySpark is reserved for distributed runs.
+- Scores and explanations support advisor review and must not trigger customer actions automatically.
 
 ## Business Goal
 

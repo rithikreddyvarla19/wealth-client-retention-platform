@@ -28,4 +28,3 @@ def train_from_local_data(
 
 def load_training_frame(path: str | Path) -> pd.DataFrame:
     return pd.read_csv(path)
-

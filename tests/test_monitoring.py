@@ -12,11 +12,14 @@ def test_psi_is_low_for_identical_distribution() -> None:
 
 
 def test_drift_report_flags_changed_feature() -> None:
-    reference = pd.DataFrame({"total_aum": [100, 110, 120, 130, 140], "segment": ["a", "a", "b", "b", "b"]})
-    current = pd.DataFrame({"total_aum": [400, 410, 420, 430, 440], "segment": ["c", "c", "c", "b", "b"]})
+    reference = pd.DataFrame(
+        {"total_aum": [100, 110, 120, 130, 140], "segment": ["a", "a", "b", "b", "b"]}
+    )
+    current = pd.DataFrame(
+        {"total_aum": [400, 410, 420, 430, 440], "segment": ["c", "c", "c", "b", "b"]}
+    )
 
     report = detect_feature_drift(reference, current)
 
     assert report.status in {"warn", "fail"}
     assert report.drifted_feature_rate > 0
-

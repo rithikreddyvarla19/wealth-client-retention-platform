@@ -27,10 +27,7 @@ def load_features() -> pd.DataFrame:
 features = load_features()
 service = RetentionScoringService()
 scores = pd.DataFrame(
-    [
-        service.score(row["client_id"], as_scoring_record(row))
-        for _, row in features.iterrows()
-    ]
+    [service.score(row["client_id"], as_scoring_record(row)) for _, row in features.iterrows()]
 )
 view = features.merge(scores, on="client_id", how="left")
 
@@ -40,7 +37,9 @@ metrics = st.columns(4)
 metrics[0].metric("Clients Monitored", len(view))
 metrics[1].metric("High or Critical Risk", int(view["risk_tier"].isin(["high", "critical"]).sum()))
 metrics[2].metric("Avg Retention Risk", f"{view['retention_risk_score'].mean():.1%}")
-metrics[3].metric("Avg Consolidation Opportunity", f"{view['consolidation_opportunity_score'].mean():.1%}")
+metrics[3].metric(
+    "Avg Consolidation Opportunity", f"{view['consolidation_opportunity_score'].mean():.1%}"
+)
 
 left, right = st.columns([1.2, 1])
 with left:
@@ -61,7 +60,9 @@ with right:
     st.subheader("Risk by Segment")
     segment_summary = view.groupby("client_segment", as_index=False)["retention_risk_score"].mean()
     st.plotly_chart(
-        px.bar(segment_summary, x="client_segment", y="retention_risk_score", color="client_segment"),
+        px.bar(
+            segment_summary, x="client_segment", y="retention_risk_score", color="client_segment"
+        ),
         use_container_width=True,
     )
 
@@ -77,7 +78,9 @@ priority_columns = [
     "relationship_health_score",
 ]
 st.dataframe(
-    view[priority_columns].sort_values(["retention_risk_score", "total_aum"], ascending=[False, False]),
+    view[priority_columns].sort_values(
+        ["retention_risk_score", "total_aum"], ascending=[False, False]
+    ),
     use_container_width=True,
     hide_index=True,
 )
@@ -94,4 +97,3 @@ with detail_cols[1]:
     st.subheader("Recommended Actions")
     for action in score["recommended_actions"]:
         st.write(f"- {action}")
-
