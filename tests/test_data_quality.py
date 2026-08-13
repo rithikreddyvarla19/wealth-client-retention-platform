@@ -22,4 +22,3 @@ def test_quality_fails_missing_required_column() -> None:
 
     assert report.status == CheckStatus.FAIL
     assert any(check.name == "crm.required_columns" for check in report.checks)
-

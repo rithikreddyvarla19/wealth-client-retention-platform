@@ -26,8 +26,7 @@ def main() -> None:
     features = build_feature_frame(LocalFinancialDataSource(args.data_dir).load_all())
     service = RetentionScoringService()
     scores = [
-        service.score(row["client_id"], as_scoring_record(row))
-        for _, row in features.iterrows()
+        service.score(row["client_id"], as_scoring_record(row)) for _, row in features.iterrows()
     ]
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -37,4 +36,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

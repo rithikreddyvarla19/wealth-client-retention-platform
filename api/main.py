@@ -32,8 +32,6 @@ def score_client(payload: ClientScoreRequest) -> dict:
 def score_batch(payload: BatchScoreRequest) -> dict:
     return {
         "scores": [
-            scoring_service.score(client.client_id, client.features)
-            for client in payload.clients
+            scoring_service.score(client.client_id, client.features) for client in payload.clients
         ]
     }
-

@@ -8,8 +8,7 @@ import pandas as pd
 
 
 class FinancialDataSource(Protocol):
-    def load_all(self) -> dict[str, pd.DataFrame]:
-        ...
+    def load_all(self) -> dict[str, pd.DataFrame]: ...
 
 
 @dataclass(slots=True)
@@ -41,7 +40,9 @@ class SnowflakeDataSource:
         try:
             import snowflake.connector  # type: ignore
         except Exception as exc:
-            raise RuntimeError("snowflake-connector-python is required for Snowflake ingestion.") from exc
+            raise RuntimeError(
+                "snowflake-connector-python is required for Snowflake ingestion."
+            ) from exc
 
         connection = snowflake.connector.connect(
             account=self.account,
@@ -66,4 +67,3 @@ class SnowflakeDataSource:
             "marketing_engagement": self.load_table("MARKETING_ENGAGEMENT"),
             "demographics": self.load_table("CLIENT_DEMOGRAPHICS"),
         }
-

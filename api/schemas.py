@@ -25,4 +25,3 @@ class ClientScoreResponse(BaseModel):
 
 class BatchScoreResponse(BaseModel):
     scores: list[ClientScoreResponse]
-

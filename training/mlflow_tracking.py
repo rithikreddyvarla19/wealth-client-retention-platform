@@ -5,7 +5,9 @@ from pathlib import Path
 from training.models import ModelTrainingResult
 
 
-def log_training_result(result: ModelTrainingResult, artifact_path: str | Path | None = None) -> None:
+def log_training_result(
+    result: ModelTrainingResult, artifact_path: str | Path | None = None
+) -> None:
     try:
         import mlflow  # type: ignore
     except Exception:
@@ -16,4 +18,3 @@ def log_training_result(result: ModelTrainingResult, artifact_path: str | Path |
         mlflow.log_metrics(result.metrics)
         if artifact_path is not None:
             mlflow.log_artifact(str(artifact_path))
-

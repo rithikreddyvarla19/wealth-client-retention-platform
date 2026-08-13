@@ -15,4 +15,3 @@ def test_feature_builder_creates_retention_signals() -> None:
     assert "consolidation_opportunity_score" in features.columns
     assert features["consolidation_opportunity_score"].between(0, 1).all()
     assert features["relationship_health_score"].between(0, 1).all()
-

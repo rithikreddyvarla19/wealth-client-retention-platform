@@ -73,7 +73,16 @@ class RetentionFeatureBuilder:
         tx["days_since_transaction"] = (self.as_of_timestamp - tx["transaction_date"]).dt.days
         recent = tx[tx["days_since_transaction"].between(0, self.recent_window_days)]
         if recent.empty:
-            return pd.DataFrame(columns=["client_id", "transaction_count_90d", "withdrawal_amount_90d", "deposit_amount_90d", "net_flow_90d", "days_since_last_transaction"])
+            return pd.DataFrame(
+                columns=[
+                    "client_id",
+                    "transaction_count_90d",
+                    "withdrawal_amount_90d",
+                    "deposit_amount_90d",
+                    "net_flow_90d",
+                    "days_since_last_transaction",
+                ]
+            )
         grouped = recent.groupby("client_id")
         result = grouped.size().rename("transaction_count_90d").to_frame()
         withdrawals = (
@@ -96,11 +105,23 @@ class RetentionFeatureBuilder:
     def _advisor_features(self, interactions: pd.DataFrame) -> pd.DataFrame:
         interactions = interactions.copy()
         interactions["interaction_date"] = pd.to_datetime(interactions["interaction_date"])
-        interactions["days_since_interaction"] = (self.as_of_timestamp - interactions["interaction_date"]).dt.days
+        interactions["days_since_interaction"] = (
+            self.as_of_timestamp - interactions["interaction_date"]
+        ).dt.days
         recent = interactions[interactions["days_since_interaction"].between(0, 180)].copy()
         if recent.empty:
-            return pd.DataFrame(columns=["client_id", "advisor_touch_count_180d", "avg_sentiment_score", "follow_up_rate", "days_since_last_interaction"])
-        recent["follow_up_completed"] = recent["follow_up_completed"].astype(str).str.lower().isin(["true", "1", "yes"])
+            return pd.DataFrame(
+                columns=[
+                    "client_id",
+                    "advisor_touch_count_180d",
+                    "avg_sentiment_score",
+                    "follow_up_rate",
+                    "days_since_last_interaction",
+                ]
+            )
+        recent["follow_up_completed"] = (
+            recent["follow_up_completed"].astype(str).str.lower().isin(["true", "1", "yes"])
+        )
         grouped = recent.groupby("client_id")
         result = grouped.size().rename("advisor_touch_count_180d").to_frame()
         result["avg_sentiment_score"] = grouped["sentiment_score"].mean()
@@ -122,7 +143,9 @@ class RetentionFeatureBuilder:
     @staticmethod
     def _derive_scores(frame: pd.DataFrame) -> pd.DataFrame:
         frame = frame.copy()
-        frame["withdrawal_to_aum_ratio"] = frame["withdrawal_amount_90d"] / frame["total_aum"].replace(0, np.nan)
+        frame["withdrawal_to_aum_ratio"] = frame["withdrawal_amount_90d"] / frame[
+            "total_aum"
+        ].replace(0, np.nan)
         frame["withdrawal_to_aum_ratio"] = frame["withdrawal_to_aum_ratio"].fillna(0.0)
         frame["advisor_engagement_score"] = (
             _inverse_minmax(frame["days_since_last_interaction"]) * 0.35
@@ -149,7 +172,9 @@ class RetentionFeatureBuilder:
         return frame
 
 
-def build_feature_frame(data: dict[str, pd.DataFrame], as_of_date: str = "2026-06-01") -> pd.DataFrame:
+def build_feature_frame(
+    data: dict[str, pd.DataFrame], as_of_date: str = "2026-06-01"
+) -> pd.DataFrame:
     return RetentionFeatureBuilder(as_of_date=as_of_date).build(data)
 
 

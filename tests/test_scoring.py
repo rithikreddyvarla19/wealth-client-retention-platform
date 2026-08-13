@@ -30,4 +30,3 @@ def test_risk_tier_boundaries() -> None:
     assert risk_tier(0.35) == "medium"
     assert risk_tier(0.60) == "high"
     assert risk_tier(0.80) == "critical"
-

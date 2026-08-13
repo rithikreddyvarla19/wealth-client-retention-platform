@@ -45,4 +45,3 @@ def deploy_model_to_sagemaker(config: SageMakerDeploymentConfig) -> str:
         EndpointConfigName=endpoint_config_name,
     )
     return config.endpoint_name
-

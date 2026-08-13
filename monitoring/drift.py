@@ -78,7 +78,10 @@ def detect_feature_drift(
                 feature=column,
                 psi=psi,
                 status=status,
-                details={"warning_threshold": warning_threshold, "critical_threshold": critical_threshold},
+                details={
+                    "warning_threshold": warning_threshold,
+                    "critical_threshold": critical_threshold,
+                },
             )
         )
     return DriftReport(dataset=dataset, features=results)
@@ -93,7 +96,9 @@ def population_stability_index(reference: pd.Series, current: pd.Series, bins: i
     return round(float(np.sum(values)), 6)
 
 
-def _numeric_distribution(reference: pd.Series, current: pd.Series, bins: int) -> tuple[np.ndarray, np.ndarray]:
+def _numeric_distribution(
+    reference: pd.Series, current: pd.Series, bins: int
+) -> tuple[np.ndarray, np.ndarray]:
     ref = pd.to_numeric(reference, errors="coerce").dropna().to_numpy(dtype=float)
     cur = pd.to_numeric(current, errors="coerce").dropna().to_numpy(dtype=float)
     if len(ref) == 0 or len(cur) == 0:
@@ -110,7 +115,9 @@ def _numeric_distribution(reference: pd.Series, current: pd.Series, bins: int) -
     return _normalize(ref_counts), _normalize(cur_counts)
 
 
-def _categorical_distribution(reference: pd.Series, current: pd.Series) -> tuple[np.ndarray, np.ndarray]:
+def _categorical_distribution(
+    reference: pd.Series, current: pd.Series
+) -> tuple[np.ndarray, np.ndarray]:
     ref = reference.dropna().astype(str)
     cur = current.dropna().astype(str)
     categories = sorted(set(ref.unique()) | set(cur.unique()))
@@ -124,4 +131,3 @@ def _categorical_distribution(reference: pd.Series, current: pd.Series) -> tuple
 def _normalize(counts: np.ndarray) -> np.ndarray:
     counts = counts.astype(float) + EPSILON
     return counts / counts.sum()
-
